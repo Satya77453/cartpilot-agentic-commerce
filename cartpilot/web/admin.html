@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartPilot Console · Operations</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%2314142b'/><path d='M16 22h5l5 18h17l5-13H24' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='28' cy='48' r='3.5' fill='white'/><circle cx='42' cy='48' r='3.5' fill='white'/></svg>">
+  <link rel="stylesheet" href="/static/admin.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/icons.js" defer></script>
+  <script src="/static/admin.js" defer></script>
+  <script src="/static/admin-agentic.js" defer></script>
+</head>
+<body>
+  <div class="adm">
+    <aside class="adm-side" aria-label="Console navigation">
+      <a class="adm-logo" href="#overview"><span class="logo-mark"></span><span><b>CartPilot</b><small>Operations console</small></span></a>
+      <nav id="adm-nav" class="adm-nav"></nav>
+      <div class="adm-side-foot">
+        <div id="operator" class="operator"></div>
+        <a class="side-link" href="/" data-ico="bag" data-size="16">Open the store</a>
+      </div>
+    </aside>
+    <div class="adm-main">
+      <header class="adm-top">
+        <div class="grow"><h1 id="page-title">Overview</h1><p id="page-sub" class="muted"></p></div>
+        <span class="pill live" id="sync" title="This console updates every second"><i></i>Live</span>
+        <span class="pill" id="clock">…</span>
+        <span class="pill" id="model">…</span>
+        <button class="abtn" id="refresh" title="Refresh" data-ico="refresh" data-size="16">Refresh</button>
+      </header>
+      <main id="view" class="adm-view" tabindex="-1"><div class="loading"><span class="spinner"></span> Signing in as the operations reviewer…</div></main>
+    </div>
+  </div>
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="adrawer" hidden aria-modal="true" role="dialog"></aside>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</body>
+</html>

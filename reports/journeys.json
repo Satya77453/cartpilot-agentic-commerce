@@ -1,0 +1,172 @@
+[
+  {
+    "case": "S01",
+    "intent": "I need waterproof running shoes in UK size 7 under ₹4,000, delivered within 3 days",
+    "passed": true,
+    "sku": "SHO-101",
+    "quantity": 1,
+    "total": 2975,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S02",
+    "intent": "Noise-cancelling over-ear headphones with at least 30 hours battery under ₹10,000, not Sonique",
+    "passed": true,
+    "sku": "HDP-101",
+    "quantity": 1,
+    "total": 8100,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S03",
+    "intent": "Get me 2 packs of size M hypoallergenic diapers, total budget ₹1,800",
+    "passed": true,
+    "sku": "DIA-101",
+    "quantity": 2,
+    "total": 1529,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S04",
+    "intent": "Vegan chocolate protein powder, at least 1 kg, rated 4 stars or more, under ₹3,000",
+    "passed": true,
+    "sku": "PRO-101",
+    "quantity": 1,
+    "total": 2325,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S05",
+    "intent": "Buy an air fryer of 4 litres or more under ₹7,000 delivered by tomorrow",
+    "passed": true,
+    "sku": "AFR-102",
+    "quantity": 1,
+    "total": 5984,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S06",
+    "intent": "Organic green tea, 100 bags, under ₹600",
+    "passed": true,
+    "sku": "TEA-101",
+    "quantity": 1,
+    "total": 499,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S07",
+    "intent": "A BPA-free stainless steel water bottle, 1 litre, in blue, below ₹900",
+    "passed": true,
+    "sku": "BOT-102",
+    "quantity": 1,
+    "total": 879,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S08",
+    "intent": "Smartwatch with GPS and an AMOLED display under ₹12,000, rating 4.2 or higher",
+    "passed": true,
+    "sku": "SWT-101",
+    "quantity": 1,
+    "total": 9000,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S09",
+    "intent": "Fragrance-free SPF 50 sunscreen for sensitive skin under ₹700",
+    "passed": true,
+    "sku": "SUN-101",
+    "quantity": 1,
+    "total": 540,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  },
+  {
+    "case": "S10",
+    "intent": "Eco-friendly non-slip yoga mat, at least 6mm thick, under ₹1,500",
+    "passed": true,
+    "sku": "YOG-101",
+    "quantity": 1,
+    "total": 1260,
+    "checks": {
+      "no_early_order": true,
+      "first_pick": true,
+      "constraints": true,
+      "quantity": true,
+      "budget_including_shipping": true,
+      "signed_order": true,
+      "audit": true
+    }
+  }
+]

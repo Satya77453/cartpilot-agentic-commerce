@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartPilot · Shop with an AI agent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%235b3df5'/><stop offset='1' stop-color='%23ff6a3d'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='url(%23g)'/><path d='M16 22h5l5 18h17l5-13H24' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='28' cy='48' r='3.5' fill='white'/><circle cx='42' cy='48' r='3.5' fill='white'/></svg>">
+  <link rel="stylesheet" href="/static/store.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/icons.js" defer></script>
+  <script src="/static/pilot.js" defer></script>
+  <script src="/static/live.js" defer></script>
+  <script src="/static/discover.js" defer></script>
+  <script src="/static/recs.js" defer></script>
+  <script src="/static/agentic.js" defer></script>
+  <script src="/static/store.js" defer></script>
+</head>
+<body>
+  <!-- ============================ Sign in: choose a demo shopper -->
+  <section id="signin" class="signin" hidden>
+    <div class="signin-hero">
+      <div class="logo"><span class="logo-mark"></span><span class="logo-word">Cart<b>Pilot</b></span></div>
+      <h1>Shop in one sentence.<br><span class="hl">You have the final say.</span></h1>
+      <p>Give CartPilot a budget, a deadline and the features you care about.
+        It finds products that really match your needs, compares them, negotiates, tracks orders and handles returns. It never pays without you.</p>
+      <div class="shop-preview" aria-hidden="true"><span class="studio-art"></span><span class="studio-art"></span><span class="studio-art"></span></div>
+      <div class="feature-list">
+        <div class="feature"><b data-ico="eye">Watch it shop, live</b><span>The agent searches, opens products, fills the cart and prepares checkout on the store, step by step. Pause or take over any time.</span></div>
+        <div class="feature"><b data-ico="mic">Talk to it</b><span>Speak your request in English or Hindi and hear the answer back.</span></div>
+        <div class="feature"><b data-ico="bot">Agents the store team builds</b><span>Pick a specialist agent (gadgets, pantry, style, after-sales). Each one can only use the skills it was given.</span></div>
+        <div class="feature"><b data-ico="shieldCheck">Signed approvals</b><span>Every payment is a merchant-signed checkout you approve. Your approval is a cryptographic mandate.</span></div>
+        <div class="feature"><b data-ico="shield">Guardrails built in</b><span>Spending limits, passcodes for big orders, prompt-injection defence and an audit trail.</span></div>
+      </div>
+    </div>
+    <div class="signin-panel">
+      <h2>Choose a demo shopper</h2>
+      <p class="muted">Each one has their own orders, subscriptions and spending rules.</p>
+      <div id="persona-list" class="persona-list"></div>
+      <div class="signin-foot small muted">
+        <span>Demo store · Use fictional details only. Inventory, orders and payments are simulated.</span>
+        <span><a href="/admin">Operations console</a> · <a href="/classic">Classic UI</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ App shell -->
+  <div id="shell" class="shell" hidden>
+    <header class="topnav">
+      <button id="menu-btn" class="nav-icon" title="Show or hide the sidebar" aria-label="Toggle sidebar" data-ico="menu" data-size="22"></button>
+      <a class="logo" href="#/home" aria-label="CartPilot home"><span class="logo-mark"></span><span class="logo-word">Cart<b>Pilot</b></span></a>
+      <button class="nav-hit deliver" id="deliver" title="Delivery address" data-ico="pin" data-size="18">
+        <span><small id="deliver-who">Deliver to</small><b id="deliver-where">–</b></span>
+      </button>
+      <form id="search-form" class="search" role="search" autocomplete="off">
+        <select id="search-cat" aria-label="Search in category"><option value="">All</option></select>
+        <input id="search-input" type="search" placeholder="Search products and brands" aria-label="Search products">
+        <button type="submit" class="go" title="Search the catalog" aria-label="Search" data-ico="search"></button>
+        <button type="button" id="search-ask" class="ask" title="Let the shopping agent find the best match" data-ico="spark" data-size="16">Ask AI</button>
+      </form>
+      <div class="nav-right">
+        <button id="bell" class="nav-icon" title="Notifications" aria-label="Notifications" data-ico="bell" data-size="22"><span id="bell-count" class="dot" hidden>0</span></button>
+        <div class="account">
+          <button id="account-btn" class="nav-hit acct" aria-haspopup="true"><span id="nav-avatar" class="avatar sm"></span><span><small id="hello">Hello</small><b>Account</b></span></button>
+          <div id="account-menu" class="menu" hidden></div>
+        </div>
+        <a class="nav-hit nav-orders" href="#/orders" data-ico="box" data-size="22"><span><small>Returns</small><b>Orders</b></span></a>
+        <button id="cart-btn" class="cart-btn" title="Cart" aria-label="Open cart" data-ico="cart" data-size="24"><span class="cnt" id="cart-count">0</span><b>Cart</b></button>
+      </div>
+    </header>
+    <nav id="catbar" class="catbar" aria-label="Categories"></nav>
+
+    <div class="body">
+      <aside id="sidebar" class="sidebar" aria-label="Assistant">
+        <button id="new-chat" class="newchat" data-ico="edit" data-size="18">New chat</button>
+        <nav class="side-nav">
+          <a href="#/home" data-nav="home" data-ico="home" data-size="18">Home</a>
+          <a href="#/chat" data-nav="chat" data-ico="spark" data-size="18">Shopping assistant</a>
+          <a href="#/offers" data-nav="offers" data-ico="tag" data-size="18">Offers &amp; sale</a>
+          <a href="#/compare" data-nav="compare" data-ico="compare" data-size="18">Compare</a>
+          <a href="#/account" data-nav="account" data-ico="user" data-size="18">Your account</a>
+          <a href="#/orders" data-nav="orders" data-ico="box" data-size="18">Your orders</a>
+          <a href="#/subscriptions" data-nav="subscriptions" data-ico="refresh" data-size="18">Subscribe &amp; Save</a>
+          <a href="#/controls" data-nav="controls" data-ico="shield" data-size="18">Spending controls</a>
+          <a href="#/connectors" data-nav="connectors" data-ico="plug" data-size="18">Connectors <span class="count" id="conn-count"></span></a>
+        </nav>
+        <div class="side-title">Chats</div>
+        <div id="chat-list" class="chat-list"></div>
+        <div id="usage" class="usage"></div>
+      </aside>
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="cart-drawer" class="drawer" hidden aria-label="Cart"></aside>
+  <aside id="product-drawer" class="drawer wide" hidden aria-label="Product details"></aside>
+  <div id="notif-panel" class="popover" hidden></div>
+  <div id="compare-tray" class="compare-tray" hidden></div>
+  <div id="modal" class="modal" hidden><div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <!-- Live mode: the agent drives the storefront in front of the shopper -->
+  <div id="ghost" class="ghost" hidden aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 9-6.5 1.6L9.5 19z" fill="#5b3df5" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span class="ghost-tag">CartPilot</span>
+  </div>
+</body>
+</html>

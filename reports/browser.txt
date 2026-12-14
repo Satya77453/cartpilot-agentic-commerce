@@ -1,0 +1,63 @@
+Chromium / local app / remote images blocked / receipt payload checked, file saving unverified
+1366 -19%
+✓ Agent-verified
+Kinetic Tempo Running Shoes
+Kinetic
+4.5 ★
+(2,336)
+Reviews
+₹3,899
+₹4,799
+19% off
+Delivery by Mon, 14 Dec
+₹3,315 estimated delivered · STYLE15
+💡 Meets all 6 checks; 4.5★ (2336 reviews); arrives Mon 14
+PASS 1366 benchmark
+390 -19%
+✓ Agent-verified
+Kinetic Tempo Running Shoes
+Kinetic
+4.5 ★
+(2,336)
+Reviews
+₹3,899
+₹4,799
+19% off
+Delivery by Mon, 14 Dec
+₹3,315 estimated delivered · STYLE15
+💡 Meets all 6 checks; 4.5★ (2336 reviews); arrives Mon 14
+PASS 390 benchmark
+1366 -10%
+✓ Agent-verified
+Kiwi
+CartPilot Fresh
+4.9 ★
+(779)
+Reviews
+₹89
+₹99
+10% off
+Delivery by Sun, 13 Dec
+₹138 estimated delivered
+💡 Meets all 3 checks; 4.9★ (779 reviews); arrives Sun 13 Dec; 10% below MRP
+✓ Fresh & Pantry
+PASS 1366 live
+390 -10%
+✓ Agent-verified
+Kiwi
+CartPilot Fresh
+4.9 ★
+(779)
+Reviews
+₹89
+₹99
+10% off
+Delivery by Sun, 13 Dec
+₹138 estimated delivered
+💡 Meets all 3 checks; 4.9★ (779 reviews); arrives Sun 13 Dec; 10% below MRP
+✓ Fresh & Pantry
+PASS 390 live
+PASS 1440 [4086, 4230, 4365] comparison, recommendations, budget filter, live rejection
+PASS 390 [4086, 4230, 4365] comparison, recommendations, budget filter, live rejection
+PASS 1440 phone cap, offline fallback, retry, tablet cap, comparison and battery follow-up
+PASS 390 phone cap, offline fallback, retry, tablet cap, comparison and battery follow-up

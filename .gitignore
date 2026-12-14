@@ -1,0 +1,11 @@
+.env
+/data/
+build/
+*.db
+*.db-*
+__pycache__/
+*.pyc
+.venv/
+venv/
+infra/outputs.json
+*.seed

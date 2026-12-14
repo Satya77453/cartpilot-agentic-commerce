@@ -1,0 +1,11 @@
+# Runtime dependencies (kept deliberately small)
+requests>=2.31
+PyJWT>=2.8
+cryptography>=42
+PyYAML>=6.0
+# Semantic search embeddings (LSA via randomized SVD)
+numpy>=1.26
+# Managed-identity auth to Azure OpenAI on App Service (AZURE_OPENAI_USE_ENTRA=true)
+azure-identity>=1.17
+# Optional: send telemetry to Application Insights (uncomment to enable)
+# azure-monitor-opentelemetry>=1.6

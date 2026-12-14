@@ -1,0 +1,45 @@
+# CartPilot governance policy (policy-as-code).
+# The Guardian evaluates these rules deterministically. The LLM never decides them.
+version: 1
+
+spending:
+  default_per_order_limit: 15000      # INR, used when a shopper has no personal limit
+  default_monthly_limit: 50000
+  max_qty_per_sku: 10
+
+consent:
+  human_present_requires_approval: true   # every interactive purchase needs a click on the Trusted Surface
+  default_step_up_threshold: 10000         # one-time-passcode above this amount
+  step_up_on_new_address: true
+  otp_ttl_minutes: 5
+  otp_max_attempts: 3
+
+identity:
+  age_restricted_requires_kyc: true
+
+replenishment:
+  require_open_mandate: true
+  notify_before_hours: 24
+
+returns:
+  auto_refund_max: 5000      # refunds above this go to a human reviewer
+  damaged_item_escalate_above: 5000
+
+negotiation:
+  max_rounds: 3
+  quote_ttl_minutes: 15
+
+agents:
+  max_steps: 6
+  max_tool_calls_per_turn: 14
+  # Least privilege: each agent can only call the tools listed here.
+  tool_scopes:
+    search: [search_catalog, get_product, get_reviews, check_availability, compare_products, present_products, ask_user,
+             recommend_for_cart, remember_preference]
+    cart: [get_cart, add_to_cart, update_cart_item, remove_from_cart, apply_best_coupon, list_vouchers, apply_voucher,
+           negotiate_price, get_product, recommend_for_cart, set_budget, budget_swaps, swap_cart_item,
+           remember_preference, forget_preference]
+    checkout: [get_cart, list_addresses, list_payment_methods, create_checkout, request_user_approval]
+    post_purchase: [list_orders, get_order, track_order, cancel_order, request_return, create_support_ticket,
+                    list_subscriptions, create_subscription, update_subscription, predict_runout,
+                    spending_summary, reorder_items]

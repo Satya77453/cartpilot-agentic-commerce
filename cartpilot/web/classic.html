@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartPilot · Classic UI</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/common.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- Sign-in: choose a synthetic persona -->
+  <section id="login" class="login">
+    <div class="login-hero">
+      <div class="brand-lg"><span class="logo">🛒</span> CartPilot</div>
+      <h1>Shop in one sentence.<br><span class="grad">Agents do the work. You stay in control.</span></h1>
+      <p class="muted">An agentic e-commerce platform: multi-agent discovery, negotiation and checkout over MCP tools,
+        with verifiable consent mandates, spending guardrails and a tamper-evident audit trail.</p>
+      <div id="persona-list" class="persona-list"></div>
+      <p class="fineprint">Synthetic catalog, shoppers and orders. No real payments or personal data. <a href="/admin">Ops console →</a></p>
+    </div>
+  </section>
+
+  <!-- Main app -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo">🛒</span> CartPilot <span class="tag">agentic commerce</span></div>
+      <div class="top-metrics">
+        <span class="pill good" id="effort-pill" title="Effort saved vs. manual shopping">⏱ 0 min saved</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="bell" title="Notifications">🔔<span class="badge" id="bell-count" hidden>0</span></button>
+        <div class="who" id="who"></div>
+        <button class="btn ghost" id="switch">Switch persona</button>
+      </div>
+      <div class="dropdown" id="notif-panel" hidden></div>
+    </header>
+
+    <main class="layout">
+      <section class="chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="suggestions" class="suggestions"></div>
+        <form id="composer" class="composer" autocomplete="off">
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Tell CartPilot what you need… e.g. waterproof running shoes under ₹4,000 by Friday"></textarea>
+          <button class="btn primary" id="send" type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="side">
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="trace">🧠 Agent trace</button>
+          <button class="tab" data-tab="cart">🛒 Cart <span id="cart-count" class="count">0</span></button>
+          <button class="tab" data-tab="orders">📦 Orders</button>
+          <button class="tab" data-tab="subs">🔁 Refills</button>
+          <button class="tab" data-tab="rules">🛡️ My guardrails</button>
+        </nav>
+        <div class="panel" id="panel-trace"><p class="muted small">Every plan, hand-off, tool call, policy decision and guardrail appears here in real time.</p></div>
+        <div class="panel" id="panel-cart" hidden></div>
+        <div class="panel" id="panel-orders" hidden></div>
+        <div class="panel" id="panel-subs" hidden></div>
+        <div class="panel" id="panel-rules" hidden></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden><div class="modal-card" id="modal-card"></div></div>
+  <div id="toasts" class="toasts"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "cartpilot": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["-m", "cartpilot.mcp_stdio", "--persona", "cust_priya"]
+    }
+  }
+}
